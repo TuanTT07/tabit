@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Tabit</title>
+        <link rel="stylesheet" href="./src/tabit.css" />
+
+        <style>
+            .tabit--active a {
+                color: red;
+            }
+        </style>
+    </head>
+    <body>
+        <!-- Container -->
+        <ul id="tabs">
+            <!-- Tabs -->
+            <li class="tabit--active">
+                <a href="#tab1"> Tab 1</a>
+            </li>
+            <li>
+                <a href="#tab2"> Tab 2</a>
+            </li>
+            <li>
+                <a href="#tab3"> Tab 3</a>
+            </li>
+            <!-- END Tabs -->
+        </ul>
+        <!--  END Container -->
+
+        <!-- Panel -->
+        <div id="tab1">Tab1 Content</div>
+        <div id="tab2">Tab 2 Content</div>
+        <div id="tab3">Tab 3 Content</div>
+        <!-- END Panel -->
+
+        <script src="./src/tabit.js"></script>
+        <script>
+            const tabs = new Tabit("#tabs");
+        </script>
+    </body>
+</html>
