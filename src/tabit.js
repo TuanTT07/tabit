@@ -25,23 +25,13 @@ function Tabit(selector) {
     if (this.tabs.length != this.panels.length) {
         return;
     }
+    this._originalHTML = this.container.innerHTML;
     this._init();
 }
 
 Tabit.prototype._init = function () {
-    const tabActive = this.tabs[0];
-    // Muốn style thì lấy class tabit--active qua css làm khi muốn tab nào đang hoạt động
-    tabActive.closest("li").classList.add("tabit--active");
+    this._activeTab(this.tabs[0]);
 
-    //  ẩn hết các panel
-    this.panels.forEach((panel) => {
-        panel.hidden = true;
-    });
-
-    // mặc định là tabs đầu tiên active thì panel đầu tiên cũng active
-    const panelActive = this.panels[0];
-    panelActive.hidden = false;
-    // Chuyển tab
     this.tabs.forEach((tab) => {
         tab.onclick = (event) => {
             this._handleTabClick(event, tab);
@@ -52,18 +42,46 @@ Tabit.prototype._init = function () {
 Tabit.prototype._handleTabClick = function (event, tab) {
     // loại bỏ hành vi nhảy đến Id đó tương ứng và url không còn hiện cái id
     event.preventDefault();
+    this._activeTab(tab);
+};
 
-    this.tabs.forEach((tab) => {
-        tab.closest("li").classList.remove("tabit--active");
+Tabit.prototype._activeTab = function (tab) {
+    this.tabs.forEach((t) => {
+        t.closest("li").classList.remove("tabit--active");
     });
 
     tab.closest("li").classList.add("tabit--active");
 
-    // làm tương tự cho panels
-    this.panels.forEach((panel) => {
-        panel.hidden = true;
-    });
+    this.panels.forEach((panel) => (panel.hidden = true));
 
     const panelActive = document.querySelector(tab.getAttribute("href"));
     panelActive.hidden = false;
+};
+
+Tabit.prototype.switch = function (input) {
+    let tabToActive = null;
+
+    if (typeof input === "string") {
+        tabToActive = this.tabs.find((tab) => tab.getAttribute("href") === input);
+        if (!tabToActive) {
+            console.error(`Tabit: No panel found with ID '${input}'`);
+            return;
+        }
+    } else if (this.tabs.includes(input)) {
+        tabToActive = input;
+    }
+
+    if (!tabToActive) {
+        console.error(`Tabit: Invalid input '${input}'`);
+        return;
+    }
+
+    this._activeTab(tabToActive);
+};
+Tabit.prototype.destroy = function () {
+    this.container.innerHTML = this._originalHTML;
+    this.panels.forEach((panel) => (panel.hidden = false));
+    this.container = null;
+    this.tabs = null;
+    this.panels = null;
 };
